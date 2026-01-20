@@ -12,8 +12,9 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('kategoris', function (Blueprint $table) {
-            $table->id('id_kategori');
-            $table->enum('jenis', ['pendidikan','kesiswaan']);
+            $table->id('kategori_id');
+            $table->enum('nama', ['fasilitas','keamanan','kebersihan', 'kesiswaan']);
+            $table->string('keterangan');
             $table->timestamps();
         });
     }

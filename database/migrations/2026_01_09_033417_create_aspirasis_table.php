@@ -10,14 +10,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('aspirasis', function (Blueprint $table) {
-            $table->id('id_aspirasi');
-            $table->foreignId('id_siswa')->constrained('siswas')->onDelete('cascade');
-            $table->foreignId('id_kategori')->constrained('kategoris')->onDelete('cascade');
+            $table->id('aspirasi_id');
+            $table->foreignId('siswa_id')->constrained('siswas','siswa_id');
+            $table->foreignId('kategori_id')->constrained('kategoris','kategori_id');
             $table->string('lokasi');
             $table->string('foto')->nullable();
-            $table->text('keterangan');
+            $table->string('keterangan');
             $table->enum('status',['menunggu','diproses','selesai']);
-            $table->text('feedback')->nullable();
+            $table->string('feedback')->nullable();
             $table->timestamps();
         });
     }

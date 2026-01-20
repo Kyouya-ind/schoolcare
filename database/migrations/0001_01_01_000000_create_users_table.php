@@ -10,8 +10,10 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('users', function (Blueprint $table) {
-            $table->id('id_user');
-            $table->string('password');
+            $table->id('user_id');
+            $table->string('username')->nullable()->unique();
+            $table->string('password')->nullable();
+            $table->string('email');
             $table->enum('role', ['admin', 'siswa']);
             $table->rememberToken();
             $table->timestamps();

@@ -12,18 +12,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('siswas', function (Blueprint $table) {
-            $table->id('id_siswa');
-            $table->foreignId('id_user')->constrained('users')->onDelete('cascade');
-            $table->string('nis');
+            $table->id('siswa_id');
+            $table->foreignId('user_id')->constrained('users','user_id');
+            $table->foreignId('kelas_id')->constrained('kelas', 'kelas_id');
+            $table->string('nisn')->unique();
             $table->string('nama');
-            $table->string('kelas');
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('siswas');

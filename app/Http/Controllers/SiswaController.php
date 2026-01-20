@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\siswa;
 use Illuminate\Http\Request;
 
+
 class SiswaController extends Controller
 {
     /**
@@ -12,9 +13,9 @@ class SiswaController extends Controller
      */
     public function index()
     {
-        //
+        $siswas = Siswa::with(['user', 'kelas'])->paginate(10);
+        return view('admin.user.siswa.index', compact('siswas'));
     }
-
     /**
      * Show the form for creating a new resource.
      */
